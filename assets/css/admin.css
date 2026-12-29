@@ -1,0 +1,49 @@
+.admin main{padding-block:36px 90px}
+.admin h1{font-size:clamp(2rem,4vw,3rem)}
+.admin h2{font-size:1.4rem}
+.admin label{display:grid;gap:7px;font-weight:560}
+.admin label input,.admin label textarea,.admin label select{font-weight:400}
+.admin small{color:var(--baja);font-weight:400;font-size:.93rem}
+.masuk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px 72px;padding-top:24px;align-items:start}
+.masuk h1+p{margin:16px 0 36px;max-width:36em}
+.langkah{counter-reset:n;margin-top:14px;display:grid;gap:12px;max-width:38em}
+.langkah li{counter-increment:n;padding-left:32px;position:relative;color:#c5cce0}
+.langkah li::before{content:counter(n)".";position:absolute;left:4px;color:var(--emas)}
+.langkah a{color:var(--emas-muda)}
+.masuk form,.kelola form,.form-link{display:grid;gap:18px;padding:clamp(20px,3vw,32px);background:#0c1122;border:1px solid var(--garis);border-radius:18px}
+.admin label.centang{grid-template-columns:22px 1fr;gap:12px;font-weight:400;color:var(--baja);align-items:start}
+.centang input,.pilihan input{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--emas)}
+.status{display:flex;align-items:center;gap:12px;padding:14px 20px;margin-bottom:22px;border-radius:12px;background:var(--malam-3)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--emas);flex:none;animation:denyut 1.2s infinite alternate}
+.status.beres::before{background:var(--hijau);animation:none}
+@keyframes denyut{to{opacity:.25}}
+.tab{display:flex;gap:4px;border-bottom:1px solid var(--garis);margin-bottom:28px;overflow-x:auto}
+.tab button{padding:13px 18px;color:var(--baja);position:relative;white-space:nowrap}
+.tab button[aria-selected=true]{color:var(--perak);font-weight:620}
+.tab button[aria-selected=true]::after{content:"";position:absolute;inset:auto 18px 0;height:3px;background:var(--emas)}
+.kelola{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
+.pilihan{display:flex;flex-wrap:wrap;gap:8px 24px}
+.pilihan label{display:flex;gap:10px;align-items:flex-start}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.jatuh{position:relative;display:grid;place-items:center;text-align:center;min-height:150px;padding:20px;border:1.5px dashed #6b77a8;border-radius:14px;transition:background-color .15s,border-color .15s}
+.jatuh input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.jatuh:hover,.jatuh.atas,.jatuh:focus-within{border-color:var(--emas);background:var(--malam-2)}
+.jatuh strong,.jatuh span{display:block;overflow-wrap:anywhere}.jatuh span{color:var(--baja);margin-top:4px}
+.jatuh.terisi{border-style:solid;border-color:var(--emas)}
+.maju>div{height:8px;border-radius:9px;background:var(--malam-3);overflow:hidden}
+.maju i{display:block;height:100%;width:0;background:var(--emas);transition:width .2s}
+.maju span{display:block;margin-top:8px;color:var(--baja);font-size:.95rem}
+.daftar-kepala{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;margin-bottom:10px}
+.isi-web{border-top:1px solid var(--garis)}
+.isi-web li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--garis)}
+.isi-web .gbr{width:54px;height:54px;border-radius:7px;background:var(--malam-3);object-fit:cover;object-position:top;display:grid;place-items:center;font-size:.85rem;color:var(--baja)}
+.isi-web strong{display:block;line-height:1.35;overflow-wrap:anywhere}
+.isi-web .aksi{display:flex}
+.isi-web .aksi button{min-width:44px;height:44px;border-radius:9px;display:grid;place-items:center}
+.isi-web .aksi button:hover:not([disabled]){background:var(--malam-3)}
+.isi-web .aksi button[disabled]{opacity:.25;cursor:default}
+.isi-web .aksi .hapus{color:var(--merah)}
+.form-link{max-width:640px}
+.isi-web .nihil{display:block;color:var(--baja);padding:22px 0}
+@media (max-width:900px){.masuk,.kelola{grid-template-columns:1fr}.masuk h1+p{margin-bottom:26px}}
+@media (max-width:520px){.isi-web li{grid-template-columns:54px 1fr}.isi-web .aksi{grid-column:2;margin-left:-12px}.kepala .merek{font-size:0}}

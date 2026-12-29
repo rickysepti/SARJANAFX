@@ -1,0 +1,25 @@
+{
+  "settings": {
+    "telegram_channel": "https://t.me/sarjanafx",
+    "telegram_diskusi": "https://t.me/sarjanafx_discuss",
+    "telegram_sinyal": "",
+    "tiktok": "https://www.tiktok.com/@sarjanafx",
+    "youtube": ""
+  },
+  "materi": [
+    {
+      "id": "kamus-istilah",
+      "judul": "Kamus Istilah Trading untuk Pemula",
+      "kategori": "Dasar",
+      "deskripsi": "Pair, lot, margin, stop loss, drawdown, sampai EA. Dijelaskan dengan bahasa sehari-hari, lengkap dengan contoh menghitung lot di XAUUSD.",
+      "file": "files/materi/kamus-istilah-trading.pdf",
+      "cover": "files/materi/kamus-istilah-trading-sampul.jpg",
+      "halaman": 5,
+      "ukuran": 642729,
+      "tanggal": "2026-12-29T14:30:00.000Z"
+    }
+  ],
+  "video": [],
+  "product": [],
+  "diperbarui": "2026-12-29T14:30:00.000Z"
+}

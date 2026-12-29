@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://i.ytimg.com; media-src 'self' blob:; connect-src 'self' https://api.github.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Admin | SARJANAFX</title>
+<meta name="theme-color" content="#080b18">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script defer src="assets/js/kunci.js"></script>
+<script defer src="assets/js/admin.js"></script>
+</head>
+<body class="admin">
+<header class="kepala"><div class="wadah">
+<a class="merek" href="index.html"><img src="assets/img/logo-kecil.webp" width="42" height="42" alt="">SARJANAFX</a>
+<a class="tbl tbl-garis tbl-kecil" href="index.html" target="_blank">Lihat web</a>
+<button class="tbl tbl-garis tbl-kecil" id="keluar" type="button" hidden>Keluar</button>
+</div></header>
+<main id="isi" class="wadah">
+
+<section id="masuk" class="masuk">
+<div><h1>Masuk admin</h1>
+<p class="redup">Halaman ini memakai token GitHub sebagai kunci. Tanpa token milikmu, orang lain yang membuka halaman ini tidak bisa mengunggah, mengubah, atau menghapus apa pun.</p>
+<h2>Belum punya token?</h2>
+<ol class="langkah">
+<li>Buka <a id="buat-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman pembuatan token GitHub</a>. Nama dan izinnya sudah terisi.</li>
+<li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu pilih repo web ini saja.</li>
+<li>Pastikan di <b>Permissions</b> tertulis <b>Contents: Read and write</b>.</li>
+<li>Klik <b>Generate token</b>, salin, lalu tempel di sini.</li>
+</ol></div>
+<form id="form-masuk" autocomplete="off">
+<label>Username GitHub<input id="pemilik" required autocapitalize="none" spellcheck="false" placeholder="contoh: boscahyo"></label>
+<label>Nama repo<input id="repo" required autocapitalize="none" spellcheck="false" placeholder="contoh: web-saya"></label>
+<label>Token<input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+<label class="centang"><input id="ingat" type="checkbox"><span>Ingat di perangkat ini. Jangan dicentang kalau perangkatnya dipakai bersama.</span></label>
+<p class="salah" id="masuk-salah" role="alert"></p>
+<button class="tbl tbl-emas" type="submit">Masuk</button>
+</form>
+</section>
+
+<section id="ruang" hidden>
+<div class="status" id="status" role="status" hidden></div>
+<div class="tab" role="tablist" aria-label="Kelola">
+<button role="tab" type="button" data-tab="materi">Materi</button><button role="tab" type="button" data-tab="video">Video</button><button role="tab" type="button" data-tab="product">Product</button><button role="tab" type="button" data-tab="settings">Link</button>
+</div>
+
+<div class="kelola" id="kelola">
+<form id="form" novalidate>
+<h2 id="form-judul"></h2>
+<div class="pilihan" data-untuk="video"><label><input type="radio" name="sumber" value="link" checked><span>Link YouTube / TikTok</span></label><label><input type="radio" name="sumber" value="file"><span>Upload file video</span></label></div>
+<label data-untuk="video" data-sumber="link">Link video<input name="link" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+<div class="jatuh" id="jatuh"><input type="file" id="file"><div><strong id="jatuh-judul"></strong><span id="jatuh-info"></span></div></div>
+<label><span id="l-judul">Judul</span><input name="judul" maxlength="120"></label>
+<label data-untuk="materi video">Kategori (opsional)<input name="kategori" maxlength="40" list="kategori-ada" placeholder="contoh: Dasar"></label><datalist id="kategori-ada"></datalist>
+<div class="dua" data-untuk="product">
+<label>Platform<select name="platform"><option>MT5</option><option>MT4</option><option>MT4 dan MT5</option></select></label>
+<label>Pair<input name="pair" maxlength="40" placeholder="XAUUSD"></label>
+<label>Timeframe<input name="timeframe" maxlength="40" placeholder="M15"></label>
+<label>Versi<input name="versi" maxlength="20" placeholder="1.0"></label>
+</div>
+<label>Deskripsi (opsional)<textarea name="deskripsi" maxlength="900"></textarea></label>
+<label data-untuk="product">Kode member (opsional)<input name="kode" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Minimal 8 karakter"><small id="ket-kode"></small></label>
+<p class="salah" id="form-salah" role="alert"></p>
+<div class="maju" id="maju" hidden><div><i></i></div><span></span></div>
+<div class="deret"><button class="tbl tbl-emas" type="submit" id="simpan"></button><button class="tbl tbl-garis" type="button" id="batal" hidden>Batal ubah</button></div>
+</form>
+<div><div class="daftar-kepala"><h2>Sudah di web</h2><button class="tbl tbl-emas tbl-kecil" type="button" id="simpan-urutan" hidden>Simpan urutan</button></div><ul class="isi-web" id="isi-web"></ul></div>
+</div>
+
+<form id="form-link" class="form-link" hidden novalidate>
+<h2>Link di web</h2><p class="redup">Kosongkan YouTube atau Grup Sinyal kalau belum ada. Halamannya menyesuaikan sendiri.</p>
+<label>Channel Telegram<input name="telegram_channel" inputmode="url"></label>
+<label>Grup diskusi Telegram<input name="telegram_diskusi" inputmode="url"></label>
+<label>Grup sinyal Telegram<input name="telegram_sinyal" inputmode="url" placeholder="Belum diisi"></label>
+<label>TikTok<input name="tiktok" inputmode="url"></label>
+<label>YouTube<input name="youtube" inputmode="url" placeholder="Belum diisi"></label>
+<p class="salah" role="alert"></p>
+<div><button class="tbl tbl-emas" type="submit">Simpan link</button></div>
+</form>
+</section>
+</main>
+<dialog id="yakin"><h2>Hapus dari web?</h2><p id="yakin-isi"></p><div class="deret" style="margin-top:22px"><button class="tbl tbl-emas tbl-kecil" type="button" id="yakin-ya">Hapus</button><button class="tbl tbl-garis tbl-kecil" type="button" id="yakin-tidak">Batal</button></div></dialog>
+</body>
+</html>
