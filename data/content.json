@@ -19,7 +19,20 @@
       "tanggal": "2026-12-29T14:30:00.000Z"
     }
   ],
-  "video": [],
+  "video": [
+    {
+      "id": "my8u8u30",
+      "judul": "EPS 1 : APA ITU FOREX??",
+      "deskripsi": "",
+      "link": "https://www.tiktok.com/@sarjanafx/video/7724349853425257729",
+      "kategori": "BASIC",
+      "file": "",
+      "cover": "",
+      "ukuran": 0,
+      "tegak": false,
+      "tanggal": "2026-12-29T15:05:41.200Z"
+    }
+  ],
   "product": [],
-  "diperbarui": "2026-12-29T14:30:00.000Z"
+  "diperbarui": "2026-12-29T15:05:41.200Z"
 }
