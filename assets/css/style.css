@@ -288,3 +288,58 @@ dialog form{display:grid;gap:14px;margin-top:18px}
   .kilau{display:none}
   @view-transition{navigation:none}
 }
+
+/* ===== Tampilan HP: komposisi rata tengah ===== */
+@media (max-width:760px){
+  .hero{background:linear-gradient(transparent 82%,var(--malam)),radial-gradient(92% 40% at 50% 21%,rgb(84 58 158/.72),transparent 74%),radial-gradient(80% 34% at 100% 84%,rgb(28 62 116/.5),transparent 70%),var(--malam)}
+  .hero .wadah{gap:22px;padding-block:26px 188px;text-align:center;justify-items:center}
+  .koin{width:min(47vw,196px);margin-inline:auto}
+  .hero h1{font-size:clamp(2.05rem,9.4vw,2.7rem)}
+  .hero p{margin:16px auto 28px;text-wrap:balance}
+  .deret{justify-content:center}
+  .hero .deret{max-width:420px;margin-inline:auto}
+
+  .tujuan,.jalur-kepala,.judul,.ajakan,.isi>.wadah>h2,.bagian>.wadah>h2{text-align:center}
+  .tujuan p,.jalur-kepala,.judul p,.ajakan p{margin-inline:auto}
+  .tujuan p,.jalur-kepala p,.judul p,.ajakan p{text-wrap:pretty}
+  .ajakan{padding:46px 26px}
+  .ajakan .tbl{width:100%}
+
+  /* Empat semester: 2 x 2, candle kanan lebih tinggi */
+  .semester{grid-template-columns:1fr 1fr;gap:38px 18px;margin-top:30px}
+  .semester li:nth-child(odd){padding-top:34px}
+  .semester a{display:block;text-align:center}
+  .candle{width:44px;height:116px;min-height:0;margin:0 auto 14px}
+  .semester a>span:last-child{padding:0}
+  .semester p{font-size:.98rem;line-height:1.5;text-wrap:pretty}
+
+  .baris>li{justify-items:center;text-align:center;padding-block:30px}
+  .baris .tbl{justify-self:center;margin-top:10px}
+  .baris p{text-wrap:pretty}
+
+  /* Materi, video, product */
+  .alat{flex-direction:column;align-items:stretch}
+  .cari{flex:none;max-width:none;width:100%}
+  .kategori{justify-content:center}
+  .rak{gap:52px}
+  .buku{text-align:center;align-items:center}
+  .buku .sampul{width:min(74vw,300px)}
+  .kosong{justify-items:center;text-align:center}
+  .tentang{text-align:center}
+  .ea>li:not(.kosong,.muat){text-align:center}
+  .spek{justify-content:center}
+  .pasang>div{text-align:center}
+
+  /* Community & Social Media */
+  .pintu>a{min-height:0;align-items:center;text-align:center;padding:38px 26px}
+  .pintu .ikon-besar{margin-bottom:0}
+  .pintu h2{margin-top:20px}
+  .pintu .tbl{align-self:stretch}
+  .sosial a,.sosial .nanti{grid-template-columns:1fr;justify-items:center;text-align:center;gap:12px;padding:36px 0}
+  .sosial .ikon{width:52px;height:52px}
+  .sosial .tbl,.sosial .label{grid-column:1;justify-self:center;margin-top:8px}
+
+  .kaki-atas,.kaki-bawah{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .kaki nav{justify-content:center}
+  .risiko{text-align:center;text-wrap:pretty}
+}
