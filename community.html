@@ -14,9 +14,9 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
-<script defer src="assets/js/app.js"></script>
+<script defer src="assets/js/app.js?v=5"></script>
 </head>
 <body data-halaman="community">
 <a class="lompat" href="#isi">Langsung ke isi</a>
@@ -26,19 +26,29 @@
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span></span></button>
 </div></header>
 <main id="isi">
-<section class="judul"><div class="wadah"><h1>Community</h1><p>Komunitas SARJANAFX berkumpul di Telegram. Ikuti channel untuk info, masuk grup untuk ngobrol. Paling pas kalau gabung keduanya.</p></div></section>
+<section class="judul"><div class="wadah"><h1>Community</h1><p>Komunitas SARJANAFX berkumpul di Telegram. Ikuti channel untuk info, masuk grup untuk ngobrol, dan ikuti dua langkah di bawah kalau ingin masuk grup sinyal.</p></div></section>
 <section class="isi"><div class="wadah">
 <div class="pintu">
 <a class="utama" href="https://t.me/sarjanafx" data-link="telegram_channel" target="_blank" rel="noopener"><svg class="ikon ikon-besar" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3.5 15L9 13.5M21 4 9 13.5V20l3.4-3.8"/></svg><h2>Channel</h2><p>Pengumuman, materi baru, dan rilis EA dari SARJANAFX. Isinya ringkas, cukup dibaca.</p><span class="tbl tbl-emas">Ikuti channel</span></a>
 <a href="https://t.me/sarjanafx_discuss" data-link="telegram_diskusi" target="_blank" rel="noopener"><svg class="ikon ikon-besar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v9H9l-4 3.5V14H4zM19 9h1.5v8.5H19V21l-4-3.5h-4"/></svg><h2>Grup Diskusi</h2><p>Tempat bertanya, membahas chart, dan berbagi pengalaman dengan sesama member.</p><span class="tbl tbl-emas">Masuk grup diskusi</span></a>
 </div>
-<ul class="baris tambahan" id="baris-sinyal" hidden><li><h3>Grup Sinyal</h3><p>Ide entry untuk member, sebagai bahan belajar membaca pasar.</p><a class="tbl tbl-garis tbl-kecil" href="https://t.me/sarjanafx" data-link="telegram_sinyal" target="_blank" rel="noopener">Masuk grup sinyal</a></li></ul>
+<section class="sinyal" id="sinyal" aria-labelledby="sinyal-judul">
+<div class="sinyal-kepala"><svg class="ikon ikon-besar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8M8.5 16.5a5 5 0 1 1 7 0M5.6 19.4a9 9 0 1 1 12.8 0"/><circle cx="12" cy="13" r="1"/></svg><h2 id="sinyal-judul">Grup Sinyal</h2><p>Ide entry untuk member, sebagai bahan belajar membaca pasar. Ada dua langkah untuk masuk.</p></div>
+<ol class="syarat">
+<li><h3>Daftar akun Lirunex</h3><p>Pakai link di bawah ini supaya pendaftaranmu tercatat.</p>
+<a class="tbl tbl-emas" href="https://client.lirunex.online/auth/signup?partnerId=332514&amp;affiliateId=38912" data-link="lirunex" target="_blank" rel="noopener sponsored">Daftar akun Lirunex</a>
+<p class="catatan">Ini link afiliasi. SARJANAFX bisa menerima komisi dari broker kalau kamu mendaftar lewat link ini.</p></li>
+<li><h3>Konfirmasi ke admin</h3><p>Setelah akunmu jadi, kirim pesan ini ke admin di Telegram:</p>
+<blockquote id="pesan-sinyal">saya sudah mendaftar akun, tolong tambahkan saya ke grup sinyal</blockquote>
+<div class="deret"><a class="tbl tbl-emas" href="https://t.me/RickyMuda?text=saya%20sudah%20mendaftar%20akun%2C%20tolong%20tambahkan%20saya%20ke%20grup%20sinyal" data-link="telegram_admin" data-pesan="saya sudah mendaftar akun, tolong tambahkan saya ke grup sinyal" target="_blank" rel="noopener"><svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3.5 15L9 13.5M21 4 9 13.5V20l3.4-3.8"/></svg>Kirim ke admin</a><button class="tbl tbl-garis" type="button" data-salin="#pesan-sinyal">Salin pesan</button></div>
+<p class="catatan">Pesannya sudah terisi otomatis di Telegram. Kalau kosong, salin lalu tempel sendiri.</p></li>
+</ol></section>
 </div></section>
 </main>
 <footer class="kaki"><div class="wadah">
 <div class="kaki-atas"><a class="merek" href="index.html"><img src="assets/img/logo-kecil.webp" width="42" height="42" alt="">SARJANAFX</a><nav aria-label="Menu bawah"><a href="index.html">Home</a><a href="materi.html">Materi</a><a href="video.html">Video</a><a href="product.html">Product</a><a href="community.html">Community</a><a href="social-media.html">Social Media</a></nav></div>
 <p class="risiko">Trading forex dan gold berisiko tinggi dan bisa menghabiskan modal. Materi, sinyal, dan EA dari SARJANAFX bertujuan edukasi, bukan nasihat keuangan atau janji keuntungan. Coba dulu di akun demo dan pakai dana yang siap hilang.</p>
-<div class="kaki-bawah"><span>© <span data-tahun>2026</span> SARJANAFX</span><a href="admin.html" rel="nofollow">Masuk admin</a></div>
+<div class="kaki-bawah"><span>© <span data-tahun>2026</span> SARJANAFX</span><a href="https://client.lirunex.online/auth/signup?partnerId=332514&amp;affiliateId=38912" data-link="lirunex" target="_blank" rel="noopener sponsored">Daftar akun Lirunex</a><a href="admin.html" rel="nofollow">Masuk admin</a></div>
 </div></footer>
 </body>
 </html>

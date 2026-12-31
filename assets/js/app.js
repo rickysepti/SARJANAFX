@@ -35,6 +35,13 @@
   }
   $$('[data-tahun]').forEach(e => e.textContent = new Date().getFullYear());
 
+  // Tombol salin pesan
+  $$('[data-salin]').forEach(b => b.addEventListener('click', async () => {
+    const sumber = $(b.dataset.salin);
+    try { await navigator.clipboard.writeText(sumber.textContent.trim()); toast('Pesan disalin. Tempel di chat admin.'); }
+    catch { getSelection().selectAllChildren(sumber); toast('Teks sudah dipilih. Tekan lama, lalu salin.'); }
+  }));
+
   // Candle "Empat semester" terbentuk saat terlihat
   const smt = $('.semester');
   if (smt) {
@@ -46,8 +53,7 @@
   muat.then(d => {
     const s = d.settings || {};
     if (urlAman(s.telegram_channel)) SFX.channel = s.telegram_channel;
-    $$('[data-link]').forEach(a => { const u = urlAman(s[a.dataset.link]); if (u) a.href = u; });
-    const bs = $('#baris-sinyal'); if (bs && urlAman(s.telegram_sinyal)) bs.hidden = false;
+    $$('[data-link]').forEach(a => { const u = urlAman(s[a.dataset.link]); if (u) a.href = a.dataset.pesan ? u.split('?')[0] + '?text=' + encodeURIComponent(a.dataset.pesan) : u; });
     const yt = $('#yt');
     if (yt && urlAman(s.youtube)) {
       const ikon = $('.ikon', yt).outerHTML;
@@ -61,7 +67,7 @@
         ...(d.product || []).map(x => ({ ...x, jenis: 'EA', url: 'product.html#' + encodeURIComponent(x.id), aksi: 'Lihat EA' })),
       ].sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 3);
       if (semua.length) {
-        wadah.innerHTML = semua.map(x => `<li><h3>${teks(x.judul)}</h3><p>${teks(x.deskripsi || x.jenis)}</p><a class="tbl tbl-garis tbl-kecil" href="${aman(x.url)}">${x.aksi}</a></li>`).join('');
+        wadah.innerHTML = semua.map(x => `<li><h3>${teks(x.judul)}</h3><p class="tiga">${teks(x.deskripsi || x.jenis)}</p><a class="tbl tbl-garis tbl-kecil" href="${aman(x.url)}">${x.aksi}</a></li>`).join('');
         $('#terbaru').hidden = false;
       }
     }

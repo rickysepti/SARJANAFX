@@ -9,10 +9,10 @@
 <title>Admin | SARJANAFX</title>
 <meta name="theme-color" content="#080b18">
 <link rel="icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/admin.css">
-<script defer src="assets/js/kunci.js"></script>
-<script defer src="assets/js/admin.js"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=5">
+<link rel="stylesheet" href="assets/css/admin.css?v=5">
+<script defer src="assets/js/kunci.js?v=5"></script>
+<script defer src="assets/js/admin.js?v=5"></script>
 </head>
 <body class="admin">
 <header class="kepala"><div class="wadah">
@@ -55,14 +55,16 @@
 <label data-untuk="video" data-sumber="link">Link video<input name="link" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
 <div class="jatuh" id="jatuh"><input type="file" id="file"><div><strong id="jatuh-judul"></strong><span id="jatuh-info"></span></div></div>
 <label><span id="l-judul">Judul</span><input name="judul" maxlength="120"></label>
-<label data-untuk="materi video">Kategori (opsional)<input name="kategori" maxlength="40" list="kategori-ada" placeholder="contoh: Dasar"></label><datalist id="kategori-ada"></datalist>
+<label data-untuk="materi">Kategori (opsional)<input name="kategori" maxlength="40" list="kategori-ada" placeholder="contoh: Dasar"></label><datalist id="kategori-ada"></datalist>
+<label data-untuk="video">Playlist<select name="playlist"></select><small>Judul playlist tampil sebagai heading di halaman Video.</small></label>
+<label id="baris-playlist" hidden>Nama playlist baru<input name="playlist_baru" maxlength="40" placeholder="contoh: Analisa Gold"></label>
 <div class="dua" data-untuk="product">
 <label>Platform<select name="platform"><option>MT5</option><option>MT4</option><option>MT4 dan MT5</option></select></label>
 <label>Pair<input name="pair" maxlength="40" placeholder="XAUUSD"></label>
 <label>Timeframe<input name="timeframe" maxlength="40" placeholder="M15"></label>
 <label>Versi<input name="versi" maxlength="20" placeholder="1.0"></label>
 </div>
-<label>Deskripsi (opsional)<textarea name="deskripsi" maxlength="900"></textarea></label>
+<label><span id="l-deskripsi">Deskripsi (opsional)</span><textarea name="deskripsi" maxlength="4000"></textarea><small id="ket-deskripsi"></small></label>
 <label data-untuk="product">Kode member (opsional)<input name="kode" maxlength="60" autocomplete="off" spellcheck="false" placeholder="Minimal 8 karakter"><small id="ket-kode"></small></label>
 <p class="salah" id="form-salah" role="alert"></p>
 <div class="maju" id="maju" hidden><div><i></i></div><span></span></div>
@@ -72,10 +74,11 @@
 </div>
 
 <form id="form-link" class="form-link" hidden novalidate>
-<h2>Link di web</h2><p class="redup">Kosongkan YouTube atau Grup Sinyal kalau belum ada. Halamannya menyesuaikan sendiri.</p>
+<h2>Link di web</h2><p class="redup">Kosongkan YouTube kalau belum ada. Link grup sinyal tidak ditulis di web, supaya hanya member yang sudah konfirmasi ke admin yang bisa masuk.</p>
 <label>Channel Telegram<input name="telegram_channel" inputmode="url"></label>
 <label>Grup diskusi Telegram<input name="telegram_diskusi" inputmode="url"></label>
-<label>Grup sinyal Telegram<input name="telegram_sinyal" inputmode="url" placeholder="Belum diisi"></label>
+<label>Pendaftaran Lirunex<input name="lirunex" inputmode="url"></label>
+<label>Telegram admin (konfirmasi grup sinyal)<input name="telegram_admin" inputmode="url"></label>
 <label>TikTok<input name="tiktok" inputmode="url"></label>
 <label>YouTube<input name="youtube" inputmode="url" placeholder="Belum diisi"></label>
 <p class="salah" role="alert"></p>

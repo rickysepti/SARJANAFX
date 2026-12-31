@@ -174,7 +174,7 @@ textarea{min-height:96px;resize:vertical}
 .buku .deret{margin-top:auto;padding-top:16px}
 
 /* Video */
-.bioskop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.bioskop{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px 44px;align-items:center;scroll-margin-top:90px}
 .layar{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 .layar.tegak{aspect-ratio:9/16;max-height:78vh;margin-inline:auto;max-width:min(100%,44vh)}
 .layar iframe,.layar video,.layar .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -183,19 +183,25 @@ textarea{min-height:96px;resize:vertical}
 .poster span{position:relative;display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:var(--emas);color:#1b1204;box-shadow:inset 0 0 0 3px var(--emas),inset 0 0 0 4.5px #6d4a12,0 8px 30px rgb(0 0 0/.5);transition:transform .2s var(--kurva)}
 .poster:hover span{transform:scale(1.07)}
 .poster span svg{width:32px;height:32px;fill:currentColor;stroke:none;margin-left:4px}
-.tentang{margin-top:20px}
+.tentang .info{margin-top:8px}
 .tentang h2{font-size:clamp(1.3rem,2.4vw,1.8rem)}
 .tentang p{margin-top:10px;color:var(--baja);max-width:42em;white-space:pre-line}
-.putar{display:flex;flex-direction:column;gap:4px;max-height:640px;overflow:auto;margin:-8px}
-.putar button{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:8px;border-radius:12px}
-.putar button:hover{background:var(--malam-2)}
-.putar button[aria-current=true]{background:var(--malam-3)}
+.playlist{margin-top:clamp(52px,6vw,80px)}
+.playlist:first-child{margin-top:8px}
+.playlist-kepala{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--garis)}
+.playlist-kepala p{flex-basis:100%;color:var(--baja)}
+.playlist-kosong{color:var(--baja)}
+.playlist-kosong a{color:var(--emas-muda);text-underline-offset:4px}
+.playlist ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.playlist button{display:grid;gap:12px;width:100%;text-align:left;border-radius:9px}
+.playlist strong{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;font-size:1rem;overflow-wrap:anywhere}
+.playlist button:hover strong{text-decoration:underline;text-decoration-color:var(--emas);text-underline-offset:4px}
+.playlist button[aria-current=true] .mini{outline:2px solid var(--emas);outline-offset:3px}
+.playlist button[aria-current=true] strong{color:var(--emas-muda)}
 .mini{position:relative;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:radial-gradient(70% 90% at 75% 15%,#3c2b73,transparent),var(--malam-3);display:grid;place-items:center}
 .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mini svg{width:22px;height:22px;fill:var(--emas);stroke:none}
-.putar strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;font-size:1rem}
-.putar .info{display:block;margin-top:3px}
-@media (max-width:940px){.bioskop{grid-template-columns:1fr}.putar{max-height:none}}
+@media (max-width:940px){.bioskop{grid-template-columns:1fr}.playlist ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Product */
 .ea{display:grid;gap:18px}
@@ -289,6 +295,28 @@ dialog form{display:grid;gap:14px;margin-top:18px}
   @view-transition{navigation:none}
 }
 
+/* Daftar akun & grup sinyal */
+.catatan{font-size:.95rem;color:var(--baja)}
+.akun{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 56px;align-items:center;padding:clamp(28px,4.5vw,52px);border-radius:24px;border:1px solid var(--garis);background:var(--malam-2)}
+.akun h2+p{margin-top:14px;max-width:34em;color:#c5cce0}
+.akun-aksi{display:grid;gap:12px}
+.akun .catatan{grid-column:1/-1;padding-top:18px;border-top:1px solid var(--garis)}
+.sinyal{margin-top:22px;padding:clamp(26px,3.6vw,44px);border-radius:24px;background:var(--malam-2);box-shadow:inset 0 0 0 1px var(--garis);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px 64px}
+.sinyal .ikon-besar{width:74px;height:74px;stroke-width:1.1;color:var(--emas)}
+.sinyal-kepala h2{margin-top:28px}
+.sinyal-kepala p,.syarat p{margin-top:10px;color:var(--baja)}
+.syarat{counter-reset:n;display:grid;gap:34px}
+.syarat li{counter-increment:n;position:relative;padding-left:62px}
+.syarat li::before{content:counter(n);position:absolute;left:0;top:-5px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--emas),inset 0 0 0 3.5px var(--malam-2),inset 0 0 0 4.5px #6b5530;font-weight:650}
+.syarat .tbl{margin-top:18px}
+.syarat .deret{gap:0 12px}
+.syarat .catatan{margin-top:14px}
+.syarat blockquote{margin:16px 0 0;padding:16px 20px;border-radius:4px 16px 16px 16px;background:var(--malam-3);color:var(--perak);overflow-wrap:anywhere}
+.ea .ket.ringkas,.tiga{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.tiga{-webkit-line-clamp:3}
+.lagi{min-height:44px;color:var(--emas-muda);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:860px){.akun,.sinyal{grid-template-columns:1fr}}
+
 /* ===== Tampilan HP: komposisi rata tengah ===== */
 @media (max-width:760px){
   .hero{background:linear-gradient(transparent 82%,var(--malam)),radial-gradient(92% 40% at 50% 21%,rgb(84 58 158/.72),transparent 74%),radial-gradient(80% 34% at 100% 84%,rgb(28 62 116/.5),transparent 70%),var(--malam)}
@@ -326,6 +354,10 @@ dialog form{display:grid;gap:14px;margin-top:18px}
   .buku .sampul{width:min(74vw,300px)}
   .kosong{justify-items:center;text-align:center}
   .tentang{text-align:center}
+  .playlist-kepala{flex-direction:column;align-items:center;text-align:center}
+  .playlist-kosong{text-align:center;text-wrap:pretty}
+  .playlist ul{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .playlist button{text-align:center}
   .ea>li:not(.kosong,.muat){text-align:center}
   .spek{justify-content:center}
   .pasang>div{text-align:center}
@@ -342,4 +374,14 @@ dialog form{display:grid;gap:14px;margin-top:18px}
   .kaki-atas,.kaki-bawah{flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .kaki nav{justify-content:center}
   .risiko{text-align:center;text-wrap:pretty}
+
+  .akun,.sinyal-kepala,.syarat li{text-align:center}
+  .akun h2+p{margin-inline:auto}
+  .sinyal-kepala .ikon-besar{margin-inline:auto}
+  .sinyal-kepala h2{margin-top:18px}
+  .syarat li{padding:52px 0 0}
+  .syarat li::before{left:50%;top:0;translate:-50% 0}
+  .syarat .tbl{width:100%}
+  .syarat .deret{flex-direction:column}
+  .kaki-bawah a{padding:6px 0}
 }

@@ -28,9 +28,9 @@ Token bawaan berlaku 90 hari. Setelah habis, buat baru dengan cara yang sama.
 | Tab | Isinya |
 |---|---|
 | Materi | PDF. Sampul dan jumlah halaman terisi otomatis. |
-| Video | Link YouTube / TikTok, atau file MP4 / WebM. |
-| Product | EX4, EX5, MQ4, MQ5, SET, ZIP, RAR. Bisa dikunci dengan kode member. |
-| Link | Telegram, TikTok, YouTube, dan grup sinyal. |
+| Video | Link YouTube / TikTok, atau file MP4 / WebM. Pilih playlist-nya: Materi Pemula, Seputar EA, atau buat baru. |
+| Product | EX4, EX5, MQ4, MQ5, SET, ZIP, RAR. Bisa diberi deskripsi panjang dan dikunci dengan kode member. |
+| Link | Telegram, Lirunex, Telegram admin, TikTok, dan YouTube. |
 
 Setelah disimpan, web diperbarui sendiri dalam 1 sampai 2 menit.
 

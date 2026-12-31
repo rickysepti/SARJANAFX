@@ -115,11 +115,24 @@
     $('#simpan').textContent = x ? 'Simpan perubahan' : 'Tayangkan'; $('#batal').hidden = !x; $('#form-salah').textContent = '';
     $('#ket-kode').textContent = x?.kunci ? 'EA ini sudah dikunci. Untuk mengganti atau menghapus kodenya, pilih ulang file EA di atas.' : 'Kalau diisi, file EA dikunci dan hanya bisa dibuka dengan kode ini. Bagikan kodenya ke member di Telegram. Kalau kosong, siapa saja bisa mengunduh.';
     if (x) { for (const n of ['judul', 'kategori', 'deskripsi', 'platform', 'pair', 'timeframe', 'versi', 'link']) if (x[n] != null && el(n)) el(n).value = x[n]; if (tab === 'video') el('sumber').value = x.file ? 'file' : 'link'; }
-    $('#kategori-ada').innerHTML = tab === 'product' ? '' : [...new Set((data[tab] || []).map(m => m.kategori).filter(Boolean))].map(k => `<option value="${aman(k)}">`).join('');
-    kotak(); aturSumber();
+    $('#kategori-ada').innerHTML = tab === 'product' ? '' : [...new Set((data.materi || []).map(m => m.kategori).filter(Boolean))].map(k => `<option value="${aman(k)}">`).join('');
+    const ea = tab === 'product'; $('#l-deskripsi').textContent = ea ? 'Deskripsi EA (opsional)' : 'Deskripsi (opsional)'; el('deskripsi').rows = ea ? 9 : 4;
+    el('deskripsi').placeholder = ea ? 'Contoh isi:\nCara kerja EA dan kapan membuka posisi\nModal minimal dan lot yang disarankan\nSetting yang perlu diubah\nRisiko yang perlu diketahui' : '';
+    $('#ket-deskripsi').textContent = ea ? 'Tampil di halaman Product. Tekan Enter untuk baris baru. Untuk EA yang sudah ada di web, klik ikon pensil di daftar.' : '';
+    if (tab === 'video') isiPlaylist(x);
+    kotak(); aturSumber(); aturPlaylist();
   }
   const aturSumber = () => { const s = sumber(); $('#jatuh').hidden = s === 'link'; $$('[data-sumber]', f).forEach(e => e.hidden = tab !== 'video' || s !== 'link'); };
-  f.addEventListener('change', e => e.target.name === 'sumber' && aturSumber());
+  // Playlist video: dua bawaan + yang sudah dipakai + buat baru
+  const PLAYLIST = ['Materi Pemula', 'Seputar EA'], BARU = '__baru';
+  const playlistDari = v => (v?.playlist || v?.kategori || '').trim();
+  function isiPlaylist(x) {
+    const n = [...PLAYLIST]; for (const v of data.video) { const p = playlistDari(v); if (p && !n.some(a => a.toLowerCase() === p.toLowerCase())) n.push(p); }
+    const kini = playlistDari(x); el('playlist').innerHTML = (x && !kini ? '<option value="">Belum dipilih</option>' : '') + n.map(p => `<option value="${aman(p)}">${aman(p)}</option>`).join('') + `<option value="${BARU}">Buat playlist baru…</option>`;
+    el('playlist').value = x ? n.find(p => p.toLowerCase() === kini.toLowerCase()) || '' : PLAYLIST[0];
+  }
+  const aturPlaylist = () => { $('#baris-playlist').hidden = tab !== 'video' || el('playlist').value !== BARU; };
+  f.addEventListener('change', e => { if (e.target.name === 'sumber') aturSumber(); if (e.target.name === 'playlist') { aturPlaylist(); if (!$('#baris-playlist').hidden) el('playlist_baru').focus(); } });
   $('#batal').addEventListener('click', () => bersih());
   function kotak() { const a = ATURAN[tab]; $('#jatuh').classList.toggle('terisi', !!berkas); $('#jatuh-judul').textContent = berkas ? berkas.name : ubah?.file ? 'Ganti file (opsional)' : a.ajak; $('#jatuh-info').textContent = berkas ? `${ukuran(berkas.size)}. Klik untuk mengganti.` : a.info; }
   function terima(x) {
@@ -161,7 +174,8 @@
     if (!x.judul) return galat(`${ATURAN[t].label} belum diisi.`);
     if (t === 'product' && kode && kode.length < 8) return galat('Kode member minimal 8 karakter supaya tidak mudah ditebak.');
     if (t === 'product' && kode && !berkas) return galat('Pilih ulang file EA supaya bisa dikunci dengan kode ini.');
-    if (t === 'product') for (const n of ['platform', 'pair', 'timeframe', 'versi']) x[n] = el(n).value.trim(); else x.kategori = besar(el('kategori').value.trim());
+    if (t === 'product') for (const n of ['platform', 'pair', 'timeframe', 'versi']) x[n] = el(n).value.trim(); else if (t === 'materi') x.kategori = besar(el('kategori').value.trim());
+    else { x.playlist = el('playlist').value === BARU ? besar(el('playlist_baru').value.trim()) : el('playlist').value; x.kategori = ''; if (!x.playlist) return galat(el('playlist').value === BARU ? 'Nama playlist baru belum diisi.' : 'Pilih playlist untuk video ini.'); }
     kerja(true);
     try {
       const id = lama?.id || Date.now().toString(36), file = [], hapus = [];
@@ -191,7 +205,7 @@
     $('#simpan-urutan').hidden = !urutan;
     $('#isi-web').innerHTML = d.map((x, i) => {
       const g = x.cover ? x.cover.split('/').map(encodeURIComponent).join('/') : youtubeId(x.link) ? `https://i.ytimg.com/vi/${youtubeId(x.link)}/default.jpg` : '', j = aman(x.judul);
-      const ket = [x.kategori, x.platform, x.ukuran && ukuran(x.ukuran), x.kunci && 'dikunci kode', x.link && (youtubeId(x.link) ? 'YouTube' : 'TikTok')].filter(Boolean).join(', ');
+      const ket = [tab === 'video' ? playlistDari(x) || 'belum masuk playlist' : x.kategori, x.platform, x.ukuran && ukuran(x.ukuran), x.kunci && 'dikunci kode', x.link && (youtubeId(x.link) ? 'YouTube' : 'TikTok')].filter(Boolean).join(', ');
       return `<li data-id="${aman(x.id)}">${g ? `<img class="gbr" src="${aman(g)}" alt="">` : `<span class="gbr">${tab === 'product' ? 'EA' : 'File'}</span>`}<div><strong>${j}</strong><small>${aman(ket)}</small></div><div class="aksi">
         <button type="button" data-a="naik" ${i ? '' : 'disabled'} aria-label="Naikkan ${j}"><svg class="ikon" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button><button type="button" data-a="turun" ${i < d.length - 1 ? '' : 'disabled'} aria-label="Turunkan ${j}"><svg class="ikon" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg></button>
         <button type="button" data-a="ubah" aria-label="Ubah ${j}"><svg class="ikon" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/></svg></button><button type="button" class="hapus" data-a="hapus" aria-label="Hapus ${j}"><svg class="ikon" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l1 13h8l1-13"/></svg></button></div></li>`;
@@ -210,11 +224,12 @@
   $('#simpan-urutan').addEventListener('click', () => { const t = tab, u = urutan.map(x => x.id), p = m => { const i = u.indexOf(m.id); return i < 0 ? -1 : i; }; aksi({ pesan: `Atur urutan ${ATURAN[t].nama}`, ganti: d => { d[t].sort((a, b) => p(a) - p(b)); } }, $('#form-salah')); });
 
   /* ---------- Link ---------- */
-  const fl = $('#form-link'), NAMA = ['telegram_channel', 'telegram_diskusi', 'telegram_sinyal', 'tiktok', 'youtube'];
-  const isiLink = () => NAMA.forEach(n => fl.elements[n].value = data.settings[n] || '');
+  const fl = $('#form-link'), NAMA = ['telegram_channel', 'telegram_diskusi', 'lirunex', 'telegram_admin', 'tiktok', 'youtube'];
+  const BAWAAN = { lirunex: 'https://client.lirunex.online/auth/signup?partnerId=332514&affiliateId=38912', telegram_admin: 'https://t.me/RickyMuda' };
+  const isiLink = () => NAMA.forEach(n => fl.elements[n].value = data.settings[n] || BAWAAN[n] || '');
   fl.addEventListener('submit', e => {
     e.preventDefault(); if (sibuk) return; const s = $('.salah', fl), v = {}; s.textContent = '';
     for (const n of NAMA) { v[n] = fl.elements[n].value.trim(); if (v[n] && !/^https:\/\/\S+\.\S+/i.test(v[n])) { s.textContent = `Link "${v[n]}" harus diawali https://`; fl.elements[n].focus(); return; } }
-    aksi({ pesan: 'Perbarui link', ganti: d => { Object.assign(d.settings, v); } }, s);
+    aksi({ pesan: 'Perbarui link', ganti: d => { Object.assign(d.settings, v); delete d.settings.telegram_sinyal; } }, s);
   });
 })();
